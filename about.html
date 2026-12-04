@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us - Timecraft</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* ================= GENERAL ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #cda434;
+            --gold-dark: #b58500;
+            --cream: #faf9f6;
+            --brown: #1a1a1a;
+            --gray: #666666;
+            --light: #f7f7f7;
+            --heading: 'Playfair Display', serif;
+            --body: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--body);
+            background-color: var(--cream);
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background-color: var(--cream);
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .logo {
+            text-align: center;
+        }
+
+        .logo h2 {
+            font-family: var(--heading);
+            font-size: 24px;
+            letter-spacing: 4px;
+            line-height: 1;
+        }
+
+        .logo span {
+            font-size: 9px;
+            letter-spacing: 5px;
+            color: var(--gray);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: var(--gold);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 16px;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -9px;
+            right: -9px;
+            width: 15px;
+            height: 15px;
+            background: var(--gold);
+            color: white;
+            font-size: 9px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .about-hero {
+            height: 430px;
+
+            background:
+                linear-gradient(
+                    rgba(250, 249, 246, 0.82),
+                    rgba(250, 249, 246, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .small-title {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--heading);
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p:last-child {
+            color: var(--gray);
+            font-size: 15px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+
+        /* ================= STORY ================= */
+
+        .story {
+            max-width: 1200px;
+            margin: auto;
+            padding: 90px 5%;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .story-image {
+            background: var(--light);
+            padding: 18px;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-title {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .story-content h2 {
+            font-family: var(--heading);
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .story-content p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 14px 25px;
+            background: var(--gold);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--gold-dark);
+        }
+
+
+        /* ================= VALUES ================= */
+
+        .values {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .section-heading h2 {
+            font-family: var(--heading);
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p:last-child {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .value-container {
+            max-width: 1100px;
+            margin: 55px auto 0;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value-card {
+            padding: 40px 25px;
+            background: var(--cream);
+            text-align: center;
+            border: 1px solid #eeeeee;
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            margin: auto;
+            margin-bottom: 20px;
+
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--gold);
+            font-size: 21px;
+        }
+
+        .value-card h3 {
+            font-family: var(--heading);
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+
+        /* ================= PROMISE ================= */
+
+        .promise {
+            padding: 90px 5%;
+            background: #f5ecd5;
+            text-align: center;
+        }
+
+        .promise-content {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .promise-icon {
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .promise h2 {
+            font-family: var(--heading);
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .promise p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+
+        /* ================= INFO BAR ================= */
+
+        .info-bar {
+            background: white;
+            padding: 45px 5%;
+
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info i {
+            font-size: 22px;
+            color: var(--gray);
+        }
+
+        .info h4 {
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .info p {
+            font-size: 11px;
+            color: var(--gray);
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .story {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .value-container {
+                grid-template-columns: 1fr;
+            }
+
+            .info-bar {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+
+            .info {
+                width: 45%;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                height: 75px;
+            }
+
+            .logo h2 {
+                font-size: 19px;
+            }
+
+            .logo span {
+                font-size: 7px;
+            }
+
+            .nav-icons {
+                gap: 12px;
+            }
+
+            .about-hero {
+                height: 350px;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+
+            .hero-content p:last-child {
+                font-size: 13px;
+            }
+
+            .story {
+                padding: 60px 5%;
+            }
+
+            .story-image img {
+                height: 350px;
+            }
+
+            .story-content h2 {
+                font-size: 34px;
+            }
+
+            .section-heading h2 {
+                font-size: 34px;
+            }
+
+            .promise h2 {
+                font-size: 34px;
+            }
+
+            .info {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <h2>TIMECRAFT</h2>
+            <span>WATCHES</span>
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="shop.html">Shop</a>
+            </li>
+
+            <li>
+                <a href="collection.html">Collections</a>
+            </li>
+
+            <li>
+                <a href="about.html" class="active">About Us</a>
+            </li>
+
+        </ul>
+
+
+        <div class="nav-icons">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <i class="fa-regular fa-user"></i>
+
+            <div class="cart">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span class="badge">0</span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="about-hero">
+
+        <div class="hero-content">
+
+            <p class="small-title">
+                THE TIMECRAFT STORY
+            </p>
+
+            <h1>
+                Timeless by Design
+            </h1>
+
+            <p>
+                At Timecraft, we believe a watch is more than an instrument
+                that tells time. It is a reflection of personality, style,
+                craftsmanship and the moments that matter most.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= OUR STORY ================= -->
+
+    <section class="story">
+
+        <div class="story-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=900&q=80"
+                alt="Luxury Watch">
+
+        </div>
+
+
+        <div class="story-content">
+
+            <p class="section-title">
+                OUR STORY
+            </p>
+
+            <h2>
+                Crafting Moments That Last
+            </h2>
+
+            <p>
+                Timecraft was created with a simple idea — to bring together
+                timeless design, reliable craftsmanship and modern elegance.
+            </p>
+
+            <p>
+                Every watch in our collection is carefully selected for its
+                quality, attention to detail and ability to remain stylish
+                beyond changing trends.
+            </p>
+
+            <p>
+                From everyday essentials to statement pieces, our watches
+                are designed for people who appreciate the value of time
+                and the beauty of simplicity.
+            </p>
+
+            <a href="shop.html" class="btn">
+                EXPLORE OUR COLLECTION
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= VALUES ================= -->
+
+    <section class="values">
+
+        <div class="section-heading">
+
+            <p class="section-title">
+                WHAT WE BELIEVE IN
+            </p>
+
+            <h2>
+                Our Values
+            </h2>
+
+            <p>
+                Every Timecraft watch represents the principles that guide
+                our brand.
+            </p>
+
+        </div>
+
+
+        <div class="value-container">
+
+
+            <!-- QUALITY -->
+
+            <div class="value-card">
+
+                <div class="value-icon">
+
+                    <i class="fa-regular fa-gem"></i>
+
+                </div>
+
+                <h3>
+                    Quality
+                </h3>
+
+                <p>
+                    We focus on dependable materials, careful finishing
+                    and lasting craftsmanship in every timepiece.
+                </p>
+
+            </div>
+
+
+            <!-- DESIGN -->
+
+            <div class="value-card">
+
+                <div class="value-icon">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <h3>
+                    Timeless Design
+                </h3>
+
+                <p>
+                    Our designs combine classic elegance with modern details
+                    that remain relevant for years to come.
+                </p>
+
+            </div>
+
+
+            <!-- CUSTOMER -->
+
+            <div class="value-card">
+
+                <div class="value-icon">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                </div>
+
+                <h3>
+                    Customer First
+                </h3>
+
+                <p>
+                    We believe in creating a simple, enjoyable and trustworthy
+                    experience for every Timecraft customer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= PROMISE ================= -->
+
+    <section class="promise">
+
+        <div class="promise-content">
+
+            <div class="promise-icon">
+
+                <i class="fa-regular fa-clock"></i>
+
+            </div>
+
+            <h2>
+                Every Second Matters
+            </h2>
+
+            <p>
+                Time moves forward, but great design never goes out of style.
+                Timecraft is here to help you celebrate every second with
+                confidence and elegance.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= INFORMATION BAR ================= -->
+
+    <section class="info-bar">
+
+
+        <div class="info">
+
+            <i class="fa-solid fa-globe"></i>
+
+            <div>
+
+                <h4>
+                    Worldwide Shipping
+                </h4>
+
+                <p>
+                    Fast & Reliable Delivery
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <div>
+
+                <h4>
+                    Secure Checkout
+                </h4>
+
+                <p>
+                    100% Safe Payments
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <div>
+
+                <h4>
+                    24/7 Customer Support
+                </h4>
+
+                <p>
+                    We're Here to Help
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="info">
+
+            <i class="fa-regular fa-gem"></i>
+
+            <div>
+
+                <h4>
+                    Premium Quality
+                </h4>
+
+                <p>
+                    Crafted to Perfection
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</body>
+</html>
